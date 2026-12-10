@@ -11,14 +11,12 @@ import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.util.Units;
-import edu.wpi.first.wpilibj.Filesystem;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import frc.robot.testing2026.FieldConstants;
 import org.littletonrobotics.junction.Logger;
 
 public class VisionConstants {
-  public static final AprilTagFieldLayout aprilTagLayout = loadAprilTagLayout();
-
+  // AprilTag layout
+  public static AprilTagFieldLayout aprilTagLayout = FieldConstants.fieldLayout;
   // Camera names, must match names configured on coprocessor
   public static String camera0Name = "front";
 
@@ -58,16 +56,6 @@ public class VisionConstants {
   static {
     Logger.recordOutput("Vision/camera0Name", robotToCamera0);
   }
-
-  private static AprilTagFieldLayout loadAprilTagLayout() {
-    try {
-      return new AprilTagFieldLayout(
-          Filesystem.getDeployDirectory().toPath().resolve("rebuilt-andymark.json"));
-    } catch (IOException e) {
-      throw new UncheckedIOException(e);
-    }
-  }
-
   // 15 7/8
   // 1 7/8 from edge
   // 1 9/16 from front edge
