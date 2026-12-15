@@ -12,7 +12,6 @@ import frc.robot.Constants;
 import frc.robot.generic.Robot;
 import frc.robot.generic.commands.DriveCommands;
 import frc.robot.generic.generated.TunerConstants;
-import frc.robot.generic.util.SwerveBuilder;
 import frc.robot.generic.subsystems.drive.Drive;
 import frc.robot.generic.subsystems.drive.GyroIO;
 import frc.robot.generic.subsystems.drive.GyroIOPigeon2;
